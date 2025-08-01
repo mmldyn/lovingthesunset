@@ -42,7 +42,7 @@ div#gallery {
 
 /* Ukuran gambar dikembalikan ke ukuran yang lebih wajar */
 #background figure img {
-    height: 800px;
+    height: 500px;
     width: auto;
     display: block;
 }
