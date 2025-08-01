@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Day!</title>
+    <link href='https://fonts.googleapis.com/css?family=Cedarville+Cursive' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="bd.css">
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon">
+
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+      <source src="resources/music/wave to earth - love. (lyrics).mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <div id="splash-screen">
+      <button id="playButton">Mulai 🤍</button>
+    </div>
+
+
+
+<div id="background">
+    <div id="gallery">
+        <figure class="pic1">
+            <img src="resources/images/4969a16a-4f34-4912-8688-cf794ea4effc.jpg" />
+            <figcaption>The glasess fit on you</figcaption>
+        </figure>
+        <figure class="pic2">
+            <img src="resources/images/3579105e-ca5c-496c-b858-2304522e85a0.jpg" />
+            <figcaption>Really like your hijab</figcaption>
+        </figure>
+        <figure class="pic3">
+            <img src="resources/images/IMG-20250128-WA0007.jpg" />
+            <figcaption>it's us</figcaption>
+        </figure>
+        <figure class="pic4">
+            <img src="resources/images/IMG-20250205-WA0024.jpg" />
+            <figcaption>cutee</figcaption>
+        </figure>
+        <figure class="pic5">
+            <img src="resources/images/IMG-20250501-WA0063.jpg" />
+            <figcaption>it's us againn</figcaption>
+        </figure>
+        <figure class="pic6">
+            <img src="resources/images/IMG-20250716-WA0017.jpg" />
+            <figcaption>latest date</figcaption>
+        </figure>
+    </div>
+        <div id="special-text">Happy Girlfriend Day</div>
+    </div>
+<script>
+    // Ambil semua elemen yang kita butuhkan
+    const splashScreen = document.getElementById('splash-screen');
+    const playButton = document.getElementById('playButton');
+    const mainContent = document.getElementById('background');
+    const audio = document.getElementById('myAudio');
+
+    // Tambahkan event listener ke tombol
+    playButton.addEventListener('click', () => {
+        // 1. Putar audio
+        audio.play();
+
+        // 2. Sembunyikan splash screen dengan efek fade-out
+        splashScreen.classList.add('hidden');
+        setTimeout(() => {
+            splashScreen.style.display = 'none';
+        }, 1000); // Sesuaikan dengan durasi transisi di CSS
+
+        // 3. Tampilkan konten utama (galeri foto)
+        mainContent.style.display = 'block';
+        
+        // 4. BUAT BINTANG (BAGIAN YANG DIPERBAIKI)
+        // Kode ini sekarang dijalankan setelah konten utama muncul
+        const starCount = 150; 
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            // Menambahkan bintang ke dalam div#background
+            mainContent.appendChild(star);
+        }
+
+        // 5. Atur timer untuk animasi keluar foto
+        const figures = document.querySelectorAll('#gallery figure');
+        setTimeout(() => {
+            figures.forEach(figure => {
+                figure.classList.add('animate-out');
+            });
+        }, 10000); // 10 detik setelah galeri muncul
+    });
+</script>
+
+</body>
+</html>

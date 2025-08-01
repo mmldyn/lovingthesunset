@@ -1,0 +1,236 @@
+body {
+    margin: 0;
+    /* Font utama diubah menjadi sans-serif untuk tampilan lebih modern */
+    font-family: sans-serif; 
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+div#background {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    box-sizing: border-box;
+}
+
+div#gallery {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================== */
+/* === STYLING DAN ANIMASI POLAROID (DIPERBAIKI) === */
+/* ============================================== */
+
+#background figure {
+    position: absolute;
+    background-color: white;
+    text-align: center;
+    /* Mengembalikan font cursive untuk caption foto */
+    font-family: 'Cedarville Cursive', cursive;
+    font-size: 18px;
+    
+    filter: drop-shadow(5px 8px 10px rgba(0, 0, 0, 0.5));
+    
+    transition: transform 0.5s ease-out, filter 0.5s ease-out;
+    
+    opacity: 0;
+    animation: throw-in 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Ukuran gambar dikembalikan ke ukuran yang lebih wajar */
+#background figure img {
+    height: 800px;
+    width: auto;
+    display: block;
+}
+#background figure figcaption {
+    padding: 15px;
+}
+
+#background figure:hover {
+    filter: drop-shadow(15px 20px 20px rgba(0, 0, 0, 0.4));
+    transform: scale(1.15) !important;
+    z-index: 100;
+}
+
+@keyframes throw-in {
+    0% {
+        opacity: 0;
+        transform: translateY(-80vh) rotate(180deg) scale(0.2);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(var(--final-rotation)) scale(1);
+    }
+}
+
+/* Class untuk memicu animasi keluar */
+#background figure.animate-out {
+    animation: throw-out 1.2s cubic-bezier(0.755, 0.05, 0.855, 0.06) forwards;
+}
+
+@keyframes throw-out {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--final-rotation)) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80vh) rotate(180deg) scale(0.2);
+    }
+}
+
+
+/* ======================================================= */
+/* === POSISI ACAK UNTUK TATA LETAK MEJA BERANTAKAN === */
+/* ======================================================= */
+figure.pic1 {
+    top: 20%; left: 15%;
+    --final-rotation: -15deg;
+    animation-delay: 0.1s;
+}
+figure.pic2 {
+    top: 50%; left: 30%;
+    --final-rotation: 10deg;
+    animation-delay: 0.3s;
+}
+figure.pic3 {
+    top: 15%; left: 45%;
+    --final-rotation: 20deg;
+    animation-delay: 0.5s;
+}
+figure.pic4 {
+    top: 55%; left: 55%;
+    --final-rotation: -5deg;
+    animation-delay: 0.2s;
+}
+figure.pic5 {
+    top: 25%; left: 70%;
+    --final-rotation: 15deg;
+    animation-delay: 0.4s;
+}
+figure.pic6 {
+    top: 60%; left: 5%;
+    --final-rotation: 5deg;
+    animation-delay: 0.6s;
+}
+
+/* ========================================================== */
+/* === STYLING DAN ANIMASI TEKS (DIUBAH SESUAI PERMINTAAN) === */
+/* ========================================================== */
+
+#special-text {
+    position: absolute;
+    /* Posisikan di kiri bawah */
+    left: 5%;
+    bottom: 50%;
+    
+    /* Menggunakan font system Apple (San Francisco) dan fallback-nya */
+    font-family: -apple-system, BlinkMacSystemFont, Helvetica, sans-serif;
+    font-size: 10em; /* Ukuran font disesuaikan */
+    font-weight: bold;
+    color: #FFF;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    
+    opacity: 0; /* Awalnya transparan */
+    
+    animation: text-appear-from-bottom 1.5s ease-out forwards;
+    animation-delay: 11s; /* Delay disesuaikan */
+}
+
+/* Animasi masuk teks dari BAWAH ke ATAS */
+@keyframes text-appear-from-bottom {
+    0% {
+        opacity: 0;
+        /* Mulai dari bawah */
+        transform: translateY(100px);
+    }
+    100% {
+        opacity: 1;
+        /* Mendarat di posisi akhir */
+        transform: translateY(0);
+    }
+}
+
+/* ========================================================== */
+/* === CSS BINTANG (TETAP SAMA) === */
+/* ========================================================== */
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 1px white;
+    animation-name: twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* ========================================================== */
+/* === CSS BARU UNTUK SPLASH SCREEN & KONTEN AWAL === */
+/* ========================================================== */
+
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #090A0F; /* Warna yang sama dengan background utama */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease; /* Transisi fade-out */
+}
+
+#playButton {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #FFF;
+    background-color: transparent;
+    border: 2px solid white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#playButton:hover {
+    background-color: white;
+    color: #090A0F;
+}
+
+/* Class untuk menyembunyikan splash screen setelah diklik */
+#splash-screen.hidden {
+    opacity: 0;
+    pointer-events: none; /* Agar tidak bisa diklik lagi saat transisi */
+}
+
+/* Sembunyikan konten utama pada awalnya */
+#background {
+    display: none;
+}
+
+/* Sisa CSS dari sebelumnya tidak perlu diubah, cukup tambahkan yang di atas */
+/* ========================================================== */
+
+body {
+    margin: 0;
+    font-family: sans-serif; 
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ... (lanjutkan dengan sisa CSS Anda dari sebelumnya) ... */
