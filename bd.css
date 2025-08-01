@@ -130,7 +130,7 @@ figure.pic6 {
     
     /* Menggunakan font system Apple (San Francisco) dan fallback-nya */
     font-family: -apple-system, BlinkMacSystemFont, Helvetica, sans-serif;
-    font-size: 10em; /* Ukuran font disesuaikan */
+    font-size: 4em; /* Ukuran font disesuaikan */
     font-weight: bold;
     color: #FFF;
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
